@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#080808" />
-  <title>PREPARING YOUR DOWNLOAD | RUDRA MOVIES</title>
+  <title>PREPARING YOUR DOWNLOAD LINK... | RUDRA MOVIES</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,10 +43,10 @@
       padding: 20px;
       overflow-x: hidden;
       position: relative;
-      user-select: none;
     }
 
     /* AMBIENT LIGHTING */
+
     .ambient-stage {
       position: fixed;
       inset: 0;
@@ -102,6 +103,7 @@
     }
 
     /* MAIN CARD */
+
     .card {
       position: relative;
       z-index: 1;
@@ -136,6 +138,7 @@
     }
 
     /* LOGO */
+
     .logo-ring {
       width: 74px;
       height: 74px;
@@ -162,6 +165,7 @@
     }
 
     /* BRAND TITLE */
+
     .brand-title {
       font-size: 1.25rem;
       font-weight: 900;
@@ -176,6 +180,7 @@
     }
 
     /* TAGLINE */
+
     .tagline-pill {
       display: inline-flex;
       align-items: center;
@@ -212,6 +217,7 @@
     }
 
     /* COUNTDOWN */
+
     .orb-wrapper {
       position: relative;
       width: 146px;
@@ -256,6 +262,7 @@
     }
 
     /* GOLD LIQUID SPHERE */
+
     .liquid-sphere {
       position: relative;
       width: 114px;
@@ -316,6 +323,7 @@
       font-weight: 900;
       color: #FFF3C4;
       text-shadow: 0 3px 10px rgba(0,0,0,.65),0 0 15px rgba(212,175,55,.35);
+      user-select: none;
       transition: transform .2s cubic-bezier(.34,1.56,.64,1);
     }
 
@@ -324,6 +332,7 @@
     }
 
     /* STATUS TEXT */
+
     .status-block {
       margin-bottom: 20px;
     }
@@ -343,7 +352,23 @@
       color: #B8AA8A;
     }
 
+    /* ERROR MESSAGE */
+
+    .error-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(239,68,68,.16);
+      border: 1px solid rgba(239,68,68,.45);
+      color: #fecaca;
+      font-size: .78rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
     /* BUTTONS */
+
     .btn-group {
       display: flex;
       flex-direction: column;
@@ -360,7 +385,6 @@
       justify-content: center;
       gap: 10px;
       text-decoration: none;
-      font-family: inherit;
       font-size: .8rem;
       font-weight: 800;
       letter-spacing: .9px;
@@ -372,6 +396,7 @@
     }
 
     /* DOWNLOAD BUTTON */
+
     .btn-primary {
       background: linear-gradient(90deg,#17140C,#30250E,#17140C);
       border: 1px solid rgba(212,175,55,.45);
@@ -395,6 +420,7 @@
     }
 
     /* SPINNER */
+
     .btn-spinner {
       width: 17px;
       height: 17px;
@@ -409,6 +435,7 @@
     }
 
     /* TELEGRAM BUTTON */
+
     .btn-channel {
       background: linear-gradient(90deg,rgba(36,29,15,.9),rgba(62,46,18,.9));
       border: 1px solid rgba(212,175,55,.45);
@@ -431,6 +458,7 @@
     }
 
     /* FOOTER */
+
     .card-footer {
       display: flex;
       align-items: center;
@@ -444,12 +472,20 @@
     }
 
     @media (max-width: 360px) {
-      body { padding: 12px; }
-      .card { padding: 25px 16px 18px; }
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 25px 16px 18px;
+      }
     }
 
     @media (max-height: 700px) {
-      body { align-items: flex-start; overflow-y: auto; }
+      body {
+        align-items: flex-start;
+        overflow-y: auto;
+      }
     }
   </style>
 </head>
@@ -478,7 +514,7 @@
     <!-- TAGLINE -->
     <div class="tagline-pill">
       <span class="status-dot" id="statusDot"></span>
-      <span class="tagline-text">SECURED &amp; VERIFIED LINK</span>
+      <span class="tagline-text">YOUR CINEMATIC UNIVERSE</span>
     </div>
 
     <!-- COUNTDOWN -->
@@ -507,17 +543,20 @@
 
     <!-- STATUS -->
     <div class="status-block">
-      <div class="status-heading" id="statusHeading">SECURITY VERIFICATION</div>
-      <div class="status-sub" id="statusSub">PREPARING YOUR DOWNLOAD LINK...</div>
+      <div class="status-heading" id="statusHeading">PREPARING YOUR DOWNLOAD LINK...</div>
+      <div class="status-sub" id="statusSub">Redirecting in progress...</div>
     </div>
+
+    <!-- ERROR -->
+    <div class="error-banner" id="errorBanner"></div>
 
     <!-- ACTION BUTTONS -->
     <div class="btn-group">
 
-      <button type="button" id="downloadBtn" class="btn btn-primary" disabled>
+      <a href="#" id="downloadBtn" class="btn btn-primary" role="button" aria-disabled="true">
         <span class="btn-spinner" id="btnSpinner"></span>
         <span id="downloadBtnText">PREPARING...</span>
-      </button>
+      </a>
 
       <a href="https://t.me/RudraMovies" id="telegramBtn" target="_blank" rel="noopener noreferrer" class="btn btn-channel">
         <svg class="tg-send-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -530,7 +569,7 @@
 
     <!-- FOOTER -->
     <div class="card-footer">
-      <span>⚡ RUDRA MOVIES SECURITY</span>
+      <span>⚡ RUDRA MOVIES</span>
     </div>
 
   </main>
@@ -539,13 +578,14 @@
     (function () {
       const COUNTDOWN_SECONDS = 5;
       const ARC_CIRCUMFERENCE = 2 * Math.PI * 65;
-      const FALLBACK_URL = "https://t.me/RudraMovies";
 
       const countdownNum = document.getElementById('countdownNum');
       const ringProgress = document.getElementById('ringProgress');
       const liquidFill = document.getElementById('liquidFill');
       const statusHeading = document.getElementById('statusHeading');
       const statusSub = document.getElementById('statusSub');
+      const statusDot = document.getElementById('statusDot');
+      const errorBanner = document.getElementById('errorBanner');
       const downloadBtn = document.getElementById('downloadBtn');
       const downloadBtnText = document.getElementById('downloadBtnText');
       const btnSpinner = document.getElementById('btnSpinner');
@@ -553,79 +593,35 @@
       ringProgress.style.strokeDasharray = `${ARC_CIRCUMFERENCE}`;
       ringProgress.style.strokeDashoffset = `${ARC_CIRCUMFERENCE}`;
 
-      // 1. Capture parameters immediately and wipe them from the browser URL bar
-      const params = new URLSearchParams(window.location.search);
-      const token = params.get('token');
-      const rawRedirect = params.get('redirect');
+      let finalRedirectUrl = null;
+      let hasError = false;
 
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, document.title, window.location.pathname);
+      function displayError(msg) {
+        hasError = true;
+        btnSpinner.style.display = 'none';
+        downloadBtnText.textContent = 'LINK ERROR';
+        statusHeading.textContent = 'INVALID OR MISSING LINK';
+        statusHeading.style.color = '#f87171';
+        statusSub.textContent = 'Unable to proceed with redirect.';
+        statusDot.style.background = '#ef4444';
+        statusDot.style.boxShadow = '0 0 8px #ef4444';
+        countdownNum.textContent = '!';
+        errorBanner.textContent = msg;
+        errorBanner.style.display = 'block';
+        downloadBtn.classList.remove('ready');
+        downloadBtn.removeAttribute('href');
       }
 
-      // 2. Block common inspect/view-source shortcuts and right-click
-      document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (
-          e.key === 'F12' ||
-          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
-          (e.ctrlKey && e.key.toUpperCase() === 'U')
-        ) {
-          e.preventDefault();
-        }
-      });
-
-      function sanitizeUrl(input) {
-        if (!input || typeof input !== 'string') return null;
-        const trimmed = input.trim();
-        if (/^(https?:\/\/|tg:\/\/)/i.test(trimmed)) return trimmed;
-        try {
-          const decoded = atob(trimmed).trim();
-          if (/^(https?:\/\/|tg:\/\/)/i.test(decoded)) return decoded;
-        } catch (_) {}
-        return null;
-      }
-
-      // 3. Resolve destination silently (falls back to Telegram channel on invalid/missing link)
+      // Only signed tokens are accepted. Raw ?redirect= URLs are rejected.
       async function resolveDestination() {
-        if (token) {
-          try {
-            let res = await fetch(`/api/verify?token=${encodeURIComponent(token)}`, {
-              method: 'GET',
-              headers: { 'Accept': 'application/json' }
-            });
-
-            if (res.status === 405) {
-              res = await fetch('/api/verify', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-                },
-                body: JSON.stringify({ token })
-              });
-            }
-
-            if (res.ok) {
-              const data = await res.json().catch(() => ({}));
-              const target = data.redirect || data.url || data.target || data.link;
-              const valid = sanitizeUrl(target);
-              if (valid) return valid;
-            }
-          } catch (_) {}
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
+        if (!token) {
+          displayError('No secure download token was found. Please request a fresh link from the bot.');
+          return null;
         }
-
-        if (rawRedirect) {
-          const valid = sanitizeUrl(rawRedirect);
-          if (valid) return valid;
-        }
-
-        return FALLBACK_URL;
+        return `/api/verify?token=${encodeURIComponent(token)}`;
       }
-
-      let resolvedTarget = null;
 
       function startCountdown() {
         const destinationPromise = resolveDestination();
@@ -636,6 +632,8 @@
         liquidFill.style.height = '20%';
 
         function tick(now) {
+          if (hasError) return;
+
           const elapsed = Math.min(now - startTime, totalDuration);
           const progress = elapsed / totalDuration;
           const secondsLeft = Math.max(1, Math.ceil((totalDuration - elapsed) / 1000));
@@ -650,6 +648,7 @@
             currentDisplayed = secondsLeft;
             countdownNum.textContent = String(secondsLeft);
             countdownNum.classList.add('pop');
+
             setTimeout(() => countdownNum.classList.remove('pop'), 180);
           }
 
@@ -664,28 +663,34 @@
       }
 
       async function completeCountdown(destinationPromise) {
-        resolvedTarget = await destinationPromise;
+        finalRedirectUrl = await destinationPromise;
+
+        if (hasError || !finalRedirectUrl) return;
 
         ringProgress.style.strokeDashoffset = '0';
         liquidFill.style.height = '90%';
-        countdownNum.textContent = '0';
+        countdownNum.textContent = '1';
 
-        statusHeading.textContent = 'VERIFICATION COMPLETE';
-        statusSub.textContent = 'Redirecting automatically...';
+        statusSub.textContent = 'Your download link is ready!';
         btnSpinner.style.display = 'none';
-        downloadBtnText.textContent = 'CONTINUE';
-        downloadBtn.disabled = false;
+        downloadBtnText.textContent = 'DOWNLOAD NOW';
+        downloadBtn.href = finalRedirectUrl;
         downloadBtn.classList.add('ready');
+        downloadBtn.setAttribute('aria-disabled', 'false');
 
+        // Automatic redirect
         setTimeout(() => {
-          window.location.replace(resolvedTarget);
-        }, 350);
+          window.location.href = finalRedirectUrl;
+        }, 300);
       }
 
-      downloadBtn.addEventListener('click', function () {
-        if (resolvedTarget) {
-          window.location.replace(resolvedTarget);
+      downloadBtn.addEventListener('click', function (e) {
+        if (!finalRedirectUrl || hasError) {
+          e.preventDefault();
+          return;
         }
+
+        window.location.href = finalRedirectUrl;
       });
 
       startCountdown();
