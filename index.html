@@ -2,771 +2,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#080808" />
-  <title>PREPARING YOUR DOWNLOAD LINK... | RUDRA MOVIES</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-dark: #080808;
-      --gold: #D4AF37;
-      --gold-light: #F5E6B3;
-      --gold-dark: #8C681C;
-      --text-white: #FFF8E7;
-      --text-dim: #B8AA8A;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background:
-        radial-gradient(ellipse at 10% 5%, rgba(140,104,28,.18), transparent 45%),
-        radial-gradient(ellipse at 95% 95%, rgba(212,175,55,.13), transparent 45%),
-        linear-gradient(145deg,#050505,#151109 55%,#080808);
-      font-family: 'Inter', sans-serif;
-      color: var(--text-white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* AMBIENT LIGHTING */
-
-    .ambient-stage {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .ambient-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .4;
-      animation: ambientPulse 10s ease-in-out infinite alternate;
-    }
-
-    .blob-tl {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle,#A67C22 0%,#493614 50%,transparent 75%);
-      top: 2%;
-      left: -18%;
-    }
-
-    .blob-tr {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle,#D4AF37 0%,#70551A 55%,transparent 75%);
-      top: 5%;
-      right: -18%;
-      animation-delay: -3s;
-    }
-
-    .blob-br {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle,#8C681C 0%,#38290D 55%,transparent 75%);
-      bottom: 4%;
-      right: -12%;
-      animation-delay: -6s;
-    }
-
-    .blob-gold {
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle,rgba(212,175,55,.28),transparent 70%);
-      bottom: 15%;
-      left: 10%;
-    }
-
-    @keyframes ambientPulse {
-      0% { transform: scale(1) translate(0,0); }
-      100% { transform: scale(1.08) translate(12px,-12px); }
-    }
-
-    /* MAIN CARD */
-
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 26px;
-      padding: 30px 22px 22px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 0% 0%,rgba(212,175,55,.15),transparent 50%),
-        radial-gradient(circle at 100% 0%,rgba(166,124,34,.12),transparent 50%),
-        radial-gradient(circle at 100% 100%,rgba(140,104,28,.16),transparent 55%),
-        linear-gradient(165deg,rgba(28,24,15,.96),rgba(8,8,8,.98));
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1.5px solid rgba(212,175,55,.55);
-      box-shadow:
-        0 25px 60px rgba(0,0,0,.85),
-        0 0 25px rgba(212,175,55,.12),
-        inset 0 1px 1px rgba(255,248,220,.15);
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 8%;
-      width: 84%;
-      height: 1px;
-      background: linear-gradient(90deg,transparent,#FFF0BD,#D4AF37,transparent);
-    }
-
-    /* LOGO */
-
-    .logo-ring {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      padding: 4px;
-      background: #100D07;
-      border: 2px solid rgba(212,175,55,.85);
-      box-shadow:
-        0 8px 20px rgba(0,0,0,.6),
-        0 0 18px rgba(212,175,55,.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .logo-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* BRAND TITLE */
-
-    .brand-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: linear-gradient(135deg,#FFF4C4,#D4AF37,#A67C22);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 2px 8px rgba(212,175,55,.25));
-    }
-
-    /* TAGLINE */
-
-    .tagline-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(65,49,17,.45);
-      border: 1px solid rgba(212,175,55,.4);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.25);
-      margin-bottom: 26px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #D4AF37;
-      box-shadow: 0 0 8px #D4AF37,0 0 14px rgba(212,175,55,.7);
-      animation: dotBlink 2s infinite ease-in-out;
-    }
-
-    @keyframes dotBlink {
-      0%,100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .55; transform: scale(.85); }
-    }
-
-    .tagline-text {
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      color: #E8D59B;
-    }
-
-    /* COUNTDOWN */
-
-    .orb-wrapper {
-      position: relative;
-      width: 146px;
-      height: 146px;
-      margin: 0 auto 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .orb-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .ring-dashed {
-      fill: none;
-      stroke: rgba(212,175,55,.5);
-      stroke-width: 2;
-      stroke-dasharray: 4 5;
-    }
-
-    .ring-track {
-      fill: none;
-      stroke: rgba(212,175,55,.16);
-      stroke-width: 4.5;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke: url(#cyanArcGrad);
-      stroke-width: 4.5;
-      stroke-linecap: round;
-      stroke-dasharray: 408;
-      stroke-dashoffset: 408;
-      filter: drop-shadow(0 0 6px rgba(212,175,55,.85));
-    }
-
-    /* GOLD LIQUID SPHERE */
-
-    .liquid-sphere {
-      position: relative;
-      width: 114px;
-      height: 114px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 25%,#403218 0%,#100D07 80%);
-      border: 2px solid rgba(212,175,55,.7);
-      box-shadow:
-        inset 0 8px 18px rgba(0,0,0,.85),
-        inset 0 -6px 14px rgba(212,175,55,.3),
-        0 0 25px rgba(212,175,55,.3);
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    .liquid-fill {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 0%;
-      background: linear-gradient(180deg,#FFF0BD 0%,#D4AF37 55%,#8C681C 100%);
-      box-shadow: 0 0 20px rgba(212,175,55,.65);
-      transition: height .08s linear;
-    }
-
-    .liquid-fill::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: -8%;
-      width: 116%;
-      height: 12px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center,#FFF4C4 0%,#D4AF37 60%,rgba(140,104,28,0) 100%);
-      box-shadow: 0 0 10px rgba(255,231,160,.85);
-      animation: liquidSlosh 2.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes liquidSlosh {
-      0% { transform: translateY(0) scaleY(1); }
-      100% { transform: translateY(2px) scaleY(1.25); }
-    }
-
-    .sphere-gloss {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 22%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.04) 35%,transparent 60%);
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .countdown-num {
-      position: absolute;
-      z-index: 4;
-      font-size: 2.65rem;
-      font-weight: 900;
-      color: #FFF3C4;
-      text-shadow: 0 3px 10px rgba(0,0,0,.65),0 0 15px rgba(212,175,55,.35);
-      user-select: none;
-      transition: transform .2s cubic-bezier(.34,1.56,.64,1);
-    }
-
-    .countdown-num.pop {
-      transform: scale(1.16);
-    }
-
-    /* STATUS TEXT */
-
-    .status-block {
-      margin-bottom: 20px;
-    }
-
-    .status-heading {
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .8px;
-      text-transform: uppercase;
-      color: #F5E6B3;
-      margin-bottom: 5px;
-    }
-
-    .status-sub {
-      font-size: .78rem;
-      font-weight: 500;
-      color: #B8AA8A;
-    }
-
-    /* ERROR MESSAGE */
-
-    .error-banner {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(239,68,68,.16);
-      border: 1px solid rgba(239,68,68,.45);
-      color: #fecaca;
-      font-size: .78rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin-bottom: 16px;
-    }
-
-    /* BUTTONS */
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .btn {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-decoration: none;
-      font-size: .8rem;
-      font-weight: 800;
-      letter-spacing: .9px;
-      text-transform: uppercase;
-      transition: all .25s ease;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    /* DOWNLOAD BUTTON */
-
-    .btn-primary {
-      background: linear-gradient(90deg,#17140C,#30250E,#17140C);
-      border: 1px solid rgba(212,175,55,.45);
-      color: #D4AF37;
-      box-shadow: 0 6px 20px rgba(212,175,55,.1);
-      pointer-events: none;
-    }
-
-    .btn-primary.ready {
-      background: linear-gradient(90deg,#8C681C,#D4AF37,#F5E6B3);
-      border-color: #F5E6B3;
-      color: #080808;
-      pointer-events: auto;
-      box-shadow: 0 8px 25px rgba(212,175,55,.4);
-    }
-
-    .btn-primary.ready:hover,
-    .btn-primary.ready:active {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 28px rgba(212,175,55,.55);
-    }
-
-    /* SPINNER */
-
-    .btn-spinner {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      border: 2.2px solid rgba(212,175,55,.25);
-      border-top-color: #D4AF37;
-      animation: spin .85s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* TELEGRAM BUTTON */
-
-    .btn-channel {
-      background: linear-gradient(90deg,rgba(36,29,15,.9),rgba(62,46,18,.9));
-      border: 1px solid rgba(212,175,55,.45);
-      color: #F5E6B3;
-      box-shadow: 0 4px 15px rgba(0,0,0,.3);
-    }
-
-    .btn-channel:hover,
-    .btn-channel:active {
-      background: linear-gradient(90deg,#493614,#70551A);
-      border-color: #F5E6B3;
-      transform: translateY(-1px);
-    }
-
-    .tg-send-icon {
-      width: 16px;
-      height: 16px;
-      color: #D4AF37;
-      flex-shrink: 0;
-    }
-
-    /* FOOTER */
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: .65rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: rgba(212,175,55,.75);
-    }
-
-    @media (max-width: 360px) {
-      body {
-        padding: 12px;
-      }
-
-      .card {
-        padding: 25px 16px 18px;
-      }
-    }
-
-    @media (max-height: 700px) {
-      body {
-        align-items: flex-start;
-        overflow-y: auto;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0c0a12" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>PREPARING YOUR DOWNLOAD | RUDRA MOVIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{--bg:#0c0a12;--ember:#ff6a1a;--crimson:#e0224f;--gold:#ffc14d;--text:#fff4ea;--dim:#b9a9b0;--ok:#3ddc97;--err:#ff5470}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;overflow-x:hidden;position:relative}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.g1{width:340px;height:340px;background:var(--ember);opacity:.38;top:-6%;left:-22%}
+.g2{width:360px;height:360px;background:var(--crimson);opacity:.32;top:14%;right:-26%}
+.g3{width:320px;height:320px;background:#6a2cff;opacity:.28;bottom:-8%;right:-10%}
+.g4{width:260px;height:260px;background:var(--gold);opacity:.16;bottom:10%;left:-14%}
+
+.card{position:relative;z-index:1;width:100%;max-width:380px;padding:34px 22px 22px;text-align:center;border-radius:30px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(150deg,var(--ember),rgba(255,255,255,.08) 40%,rgba(255,255,255,.08) 60%,var(--crimson));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+.logo{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(140deg,var(--gold),var(--crimson));box-shadow:0 10px 26px rgba(224,34,79,.35)}
+.logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#fff}
+h1{font-size:1.6rem;font-weight:900;letter-spacing:.1em;background:linear-gradient(90deg,var(--gold),var(--ember) 55%,var(--crimson));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;font-size:.72rem;letter-spacing:.12em;color:var(--gold);background:rgba(255,193,77,.08);border:1px solid rgba(255,193,77,.35);margin-bottom:28px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+
+.orb{position:relative;width:156px;height:156px;margin:0 auto 26px;display:grid;place-items:center}
+.ticks{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,193,77,.4);animation:turn 24s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.ring{position:absolute;inset:10px;border-radius:50%;--p:0;
+  background:conic-gradient(from 0deg,var(--gold),var(--ember),var(--crimson) calc(var(--p)*1turn),rgba(255,255,255,.1) 0);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);
+  filter:drop-shadow(0 0 8px rgba(255,106,26,.6))}
+.core{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 25%,#ffd58a,var(--ember) 45%,#a5102f 100%);
+  box-shadow:0 0 34px rgba(255,106,26,.55),inset 0 -8px 18px rgba(0,0,0,.35),inset 0 6px 12px rgba(255,255,255,.3)}
+.num{font-size:3.1rem;font-weight:900;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.4);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.num.pop{transform:scale(1.16)}
+
+.status{margin-bottom:20px}
+.status h2{font-size:1.05rem;font-weight:900;letter-spacing:.1em}
+.status p{margin-top:5px;font-size:.78rem;font-weight:700;color:var(--dim);letter-spacing:.12em}
+.err{display:none;margin-bottom:16px;padding:11px 13px;border-radius:12px;border:1px solid var(--err);background:rgba(255,84,112,.12);color:#ffc6d0;font-size:.74rem;line-height:1.45;letter-spacing:.06em}
+
+.btns{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.btn{min-height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:inherit;font-size:.86rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn-main{color:var(--dim);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.btn-main.ready{color:#fff;border:0;pointer-events:auto;background:linear-gradient(90deg,var(--ember),var(--crimson));box-shadow:0 12px 30px rgba(224,34,79,.45)}
+.btn-main.ready:active{transform:scale(.98)}
+.btn-alt{color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.btn-alt:active{background:rgba(255,255,255,.14)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.spin{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.18);border-top-color:var(--gold);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.foot{font-size:.66rem;letter-spacing:.2em;color:rgba(255,193,77,.7)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-height:720px){body{align-items:flex-start;overflow-y:auto}}
+</style>
 </head>
-
 <body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="glow g4"></div>
 
-  <!-- AMBIENT BACKGROUND -->
-  <div class="ambient-stage">
-    <div class="ambient-blob blob-tl"></div>
-    <div class="ambient-blob blob-tr"></div>
-    <div class="ambient-blob blob-br"></div>
-    <div class="ambient-blob blob-gold"></div>
+<main class="card">
+  <div class="logo"><img src="RudraMovies.png" alt="RUDRA MOVIES" onerror="this.style.opacity='0.25'" /></div>
+  <h1>RUDRA MOVIES</h1>
+  <div class="badge"><span class="dot" id="dot"></span><span>SECURED &amp; VERIFIED LINK</span></div>
+
+  <div class="orb">
+    <div class="ticks"></div>
+    <div class="ring" id="ring"></div>
+    <div class="core"><span class="num" id="num">6</span></div>
   </div>
 
-  <!-- MAIN CARD -->
-  <main class="card">
+  <div class="status">
+    <h2 id="head">SECURITY VERIFICATION</h2>
+    <p id="sub">PREPARING YOUR DOWNLOAD LINK...</p>
+  </div>
+  <div class="err" id="err" role="alert"></div>
 
-    <!-- LOGO -->
-    <div class="logo-ring">
-      <img src="RudraMovies.png" alt="RUDRA MOVIES" onerror="this.style.opacity='0.25'" />
-    </div>
+  <div class="btns">
+    <a id="dl" class="btn btn-main" role="button" aria-disabled="true" rel="noopener noreferrer"><span class="spin" id="spin"></span><span id="dlText">PREPARING...</span></a>
+    <a class="btn btn-alt" href="https://t.me/RudraMovies" target="_blank" rel="noopener noreferrer">⚡ RUDRA MAIN CHANNEL ✨</a>
+  </div>
+  <div class="foot">⚡ RUDRA MOVIES SECURITY</div>
+</main>
 
-    <!-- BRAND -->
-    <h1 class="brand-title">RUDRA MOVIES</h1>
+<script>
+(function () {
+  var WAIT = 6;
+  var $ = function (i) { return document.getElementById(i); };
+  var num = $('num'), ring = $('ring'), head = $('head'), sub = $('sub'), dot = $('dot'),
+      err = $('err'), dl = $('dl'), dlText = $('dlText'), spin = $('spin');
 
-    <!-- TAGLINE -->
-    <div class="tagline-pill">
-      <span class="status-dot" id="statusDot"></span>
-      <span class="tagline-text">YOUR CINEMATIC UNIVERSE</span>
-    </div>
+  // read the secret token, then wipe it from the address bar
+  var token = new URLSearchParams(location.search).get('t');
+  history.replaceState(null, '', location.pathname);
 
-    <!-- COUNTDOWN -->
-    <div class="orb-wrapper">
-      <svg class="orb-svg" viewBox="0 0 146 146">
-        <defs>
-          <linearGradient id="cyanArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF0BD" />
-            <stop offset="60%" stop-color="#D4AF37" />
-            <stop offset="100%" stop-color="#8C681C" />
-          </linearGradient>
-        </defs>
+  var failed = false;
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
-        <circle class="ring-dashed" cx="73" cy="73" r="69" />
-        <circle class="ring-track" cx="73" cy="73" r="65" />
-        <circle class="ring-progress" id="ringProgress" cx="73" cy="73" r="65" />
-      </svg>
+  function fail(msg) {
+    failed = true;
+    spin.style.display = 'none';
+    dlText.textContent = 'LINK ERROR';
+    head.textContent = 'INVALID OR EXPIRED LINK';
+    head.style.color = 'var(--err)';
+    sub.textContent = 'GET A NEW LINK FROM THE BOT';
+    dot.style.background = 'var(--err)'; dot.style.boxShadow = '0 0 10px var(--err)';
+    num.textContent = '!';
+    err.textContent = msg;
+    err.style.display = 'block';
+    dl.classList.remove('ready');
+    dl.removeAttribute('href');
+  }
 
-      <div class="liquid-sphere">
-        <div class="liquid-fill" id="liquidFill"></div>
-        <div class="sphere-gloss"></div>
-      </div>
+  async function start() {
+    if (!token) throw new Error('No download link found. Open it from the bot.');
+    var r = await fetch('/api/start?t=' + encodeURIComponent(token), { cache: 'no-store' });
+    if (!r.ok) throw new Error('This link is invalid or has expired.');
+    return (await r.json()).s;
+  }
 
-      <div class="countdown-num" id="countdownNum">5</div>
-    </div>
+  async function destination(s) {
+    for (var i = 0; i < 6; i++) {
+      var r = await fetch('/api/go?s=' + encodeURIComponent(s), { cache: 'no-store' });
+      if (r.status === 425) { await sleep(700); continue; }
+      if (!r.ok) throw new Error('This link has expired. Request a new one.');
+      return (await r.json()).url;
+    }
+    throw new Error('Please try again.');
+  }
 
-    <!-- STATUS -->
-    <div class="status-block">
-      <div class="status-heading" id="statusHeading">PREPARING YOUR DOWNLOAD LINK...</div>
-      <div class="status-sub" id="statusSub">Redirecting in progress...</div>
-    </div>
+  var session = start();
+  session.catch(function (e) { fail(e.message); });
 
-    <!-- ERROR -->
-    <div class="error-banner" id="errorBanner"></div>
+  var t0 = performance.now(), total = WAIT * 1000, shown = WAIT;
+  function tick(now) {
+    if (failed) return;
+    var el = Math.min(now - t0, total), p = el / total;
+    var left = Math.max(1, Math.ceil((total - el) / 1000));
+    ring.style.setProperty('--p', p.toFixed(4));
+    if (left !== shown && el < total) {
+      shown = left; num.textContent = left;
+      num.classList.add('pop');
+      setTimeout(function () { num.classList.remove('pop'); }, 180);
+    }
+    if (el < total) requestAnimationFrame(tick); else done();
+  }
+  requestAnimationFrame(tick);
 
-    <!-- ACTION BUTTONS -->
-    <div class="btn-group">
-
-      <a href="#" id="downloadBtn" class="btn btn-primary" role="button" aria-disabled="true">
-        <span class="btn-spinner" id="btnSpinner"></span>
-        <span id="downloadBtnText">PREPARING...</span>
-      </a>
-
-      <a href="https://t.me/RudraMovies" id="telegramBtn" target="_blank" rel="noopener noreferrer" class="btn btn-channel">
-        <svg class="tg-send-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
-        </svg>
-        <span>⚡ RUDRA MAIN CHANNEL ✨</span>
-      </a>
-
-    </div>
-
-    <!-- FOOTER -->
-    <div class="card-footer">
-      <span>⚡ RUDRA MOVIES</span>
-    </div>
-
-  </main>
-
-  <script>
-    (function () {
-      const COUNTDOWN_SECONDS = 5;
-      const ARC_CIRCUMFERENCE = 2 * Math.PI * 65;
-
-      const countdownNum = document.getElementById('countdownNum');
-      const ringProgress = document.getElementById('ringProgress');
-      const liquidFill = document.getElementById('liquidFill');
-      const statusHeading = document.getElementById('statusHeading');
-      const statusSub = document.getElementById('statusSub');
-      const statusDot = document.getElementById('statusDot');
-      const errorBanner = document.getElementById('errorBanner');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const downloadBtnText = document.getElementById('downloadBtnText');
-      const btnSpinner = document.getElementById('btnSpinner');
-
-      ringProgress.style.strokeDasharray = `${ARC_CIRCUMFERENCE}`;
-      ringProgress.style.strokeDashoffset = `${ARC_CIRCUMFERENCE}`;
-
-      let finalRedirectUrl = null;
-      let hasError = false;
-
-      // Validate and sanitize target URL
-      function parseValidUrl(input) {
-        if (!input || typeof input !== 'string') return null;
-
-        const raw = input.trim();
-        if (!raw) return null;
-
-        if (/^(https?:\/\/|tg:\/\/)/i.test(raw)) {
-          return raw;
-        }
-
-        // Support Base64-encoded redirect URLs
-        try {
-          const decoded = atob(raw).trim();
-          if (/^(https?:\/\/|tg:\/\/)/i.test(decoded)) {
-            return decoded;
-          }
-        } catch (_) {}
-
-        return null;
-      }
-
-      function displayError(msg) {
-        hasError = true;
-        btnSpinner.style.display = 'none';
-        downloadBtnText.textContent = 'LINK ERROR';
-        statusHeading.textContent = 'INVALID OR MISSING LINK';
-        statusHeading.style.color = '#f87171';
-        statusSub.textContent = 'Unable to proceed with redirect.';
-        statusDot.style.background = '#ef4444';
-        statusDot.style.boxShadow = '0 0 8px #ef4444';
-        countdownNum.textContent = '!';
-        errorBanner.textContent = msg;
-        errorBanner.style.display = 'block';
-        downloadBtn.classList.remove('ready');
-        downloadBtn.removeAttribute('href');
-      }
-
-      // Preserve token verification and redirect parameters
-      async function resolveDestination() {
-        const params = new URLSearchParams(window.location.search);
-        const token = params.get('token');
-        const redirect = params.get('redirect');
-
-        if (token) {
-          try {
-            let res = await fetch(`/api/verify?token=${encodeURIComponent(token)}`, {
-              method: 'GET',
-              headers: { 'Accept': 'application/json' }
-            });
-
-            if (res.status === 405) {
-              res = await fetch('/api/verify', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-                },
-                body: JSON.stringify({ token, redirect })
-              });
-            }
-
-            const data = await res.json().catch(() => ({}));
-
-            if (!res.ok || data.error || data.valid === false || data.success === false) {
-              throw new Error(data.message || data.error || 'This download token is invalid or has expired.');
-            }
-
-            const target = data.redirect || data.url || data.target || data.link || redirect;
-            const validTarget = parseValidUrl(target);
-
-            if (!validTarget) {
-              throw new Error('Destination download link is missing or invalid.');
-            }
-
-            return validTarget;
-
-          } catch (err) {
-            displayError(err.message || 'Failed to verify download token. Please try again from the channel.');
-            return null;
-          }
-        }
-
-        if (redirect) {
-          const validTarget = parseValidUrl(redirect);
-
-          if (validTarget) {
-            return validTarget;
-          }
-
-          displayError('The provided redirect URL is invalid.');
-          return null;
-        }
-
-        displayError('No download link or token was found in the URL.');
-        return null;
-      }
-
-      function startCountdown() {
-        const destinationPromise = resolveDestination();
-        const startTime = performance.now();
-        const totalDuration = COUNTDOWN_SECONDS * 1000;
-        let currentDisplayed = COUNTDOWN_SECONDS;
-
-        liquidFill.style.height = '20%';
-
-        function tick(now) {
-          if (hasError) return;
-
-          const elapsed = Math.min(now - startTime, totalDuration);
-          const progress = elapsed / totalDuration;
-          const secondsLeft = Math.max(1, Math.ceil((totalDuration - elapsed) / 1000));
-
-          const dashOffset = ARC_CIRCUMFERENCE * (1 - progress);
-          ringProgress.style.strokeDashoffset = `${dashOffset}`;
-
-          const fillPercent = 20 + progress * 68;
-          liquidFill.style.height = `${fillPercent.toFixed(1)}%`;
-
-          if (secondsLeft !== currentDisplayed && elapsed < totalDuration) {
-            currentDisplayed = secondsLeft;
-            countdownNum.textContent = String(secondsLeft);
-            countdownNum.classList.add('pop');
-
-            setTimeout(() => countdownNum.classList.remove('pop'), 180);
-          }
-
-          if (elapsed < totalDuration) {
-            requestAnimationFrame(tick);
-          } else {
-            completeCountdown(destinationPromise);
-          }
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      async function completeCountdown(destinationPromise) {
-        finalRedirectUrl = await destinationPromise;
-
-        if (hasError || !finalRedirectUrl) return;
-
-        ringProgress.style.strokeDashoffset = '0';
-        liquidFill.style.height = '90%';
-        countdownNum.textContent = '1';
-
-        statusSub.textContent = 'Your download link is ready!';
-        btnSpinner.style.display = 'none';
-        downloadBtnText.textContent = 'DOWNLOAD NOW';
-        downloadBtn.href = finalRedirectUrl;
-        downloadBtn.classList.add('ready');
-        downloadBtn.setAttribute('aria-disabled', 'false');
-
-        // Automatic redirect
-        setTimeout(() => {
-          window.location.href = finalRedirectUrl;
-        }, 300);
-      }
-
-      downloadBtn.addEventListener('click', function (e) {
-        if (!finalRedirectUrl || hasError) {
-          e.preventDefault();
-          return;
-        }
-
-        window.location.href = finalRedirectUrl;
-      });
-
-      startCountdown();
-    })();
-  </script>
-
+  async function done() {
+    try {
+      var url = await destination(await session);
+      if (failed) return;
+      ring.style.setProperty('--p', 1);
+      num.textContent = '✓';
+      head.textContent = 'VERIFICATION COMPLETE';
+      sub.textContent = 'YOUR DOWNLOAD LINK IS READY';
+      spin.style.display = 'none';
+      dlText.textContent = 'PROCEED TO DOWNLOAD →';
+      dl.href = url;
+      dl.classList.add('ready');
+      dl.setAttribute('aria-disabled', 'false');
+      setTimeout(function () { location.href = url; }, 400);
+    } catch (e) { if (!failed) fail(e.message); }
+  }
+})();
+</script>
 </body>
 </html>
